@@ -1,0 +1,35 @@
+{
+  "name": "mapifest-umami-api-client",
+  "version": "0.1.0",
+  "description": "Lean, dependency-free Umami Analytics API client built for Bun.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "browser": "./dist/index.browser.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.browser.js",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build:bundles": "bun build.ts",
+    "build:types": "tsc -p tsconfig.build.json",
+    "build": "bun run build:bundles && bun run build:types",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  }
+}
